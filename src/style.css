@@ -409,3 +409,6 @@ p, li { text-wrap: pretty; }
   .doc { padding-top: 104px; }
 }
 @media (max-width: 600px) { .app .art { height: 120px; } .app { gap: 10px; } }
+.featured-list { display: grid; gap: 28px; }
+footer [data-list] a, footer [data-list="socialCol"] a { display: block; }
+.preview-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 99; background: var(--lime); color: #0b1400; font: 600 14px/1.2 Inter, sans-serif; padding: 10px 16px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }

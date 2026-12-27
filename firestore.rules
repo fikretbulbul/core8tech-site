@@ -1,0 +1,32 @@
+rules_version = '2';
+// Core8tech sitesi: herkes içeriği okuyabilir, yalnızca yöneticiler değiştirebilir.
+// Ana yönetici sabittir; diğer yöneticiler config/admins belgesindeki listededir.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function adminsPath() { return /databases/$(db)/documents/config/admins; }
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (request.auth.token.email == 'fikretblbl@gmail.com'
+            || (exists(adminsPath()) && request.auth.token.email in get(adminsPath()).data.emails));
+    }
+    match /content/{doc} {
+      allow read: if true;
+      allow write: if isAdmin() && doc in ['texts', 'lists'];
+    }
+    match /images/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+    }
+    match /privacy/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /config/admins {
+      allow read, write: if isAdmin();
+    }
+    match /history/{id} {
+      allow read, create, delete: if isAdmin();
+    }
+  }
+}

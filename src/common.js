@@ -1,7 +1,8 @@
 import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { applyLang, getLang, setLang, t } from './i18n.js';
+import { applyLang, getLang, setLang, t, setOverrides } from './i18n.js';
+import { readCache, fetchContent, merge, renderLists, isPreview } from './content/content.js';
 import { sound } from './sound.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,8 +62,9 @@ function footer() {
         <p style="margin-top:16px;max-width:320px" data-i18n="foot.about">${t('foot.about', 'en')}</p>
       </div>
       <div><h4 data-i18n="foot.worlds">${t('foot.worlds', 'en')}</h4>${a('technology.html', 'nav.tech')}${a('advertising.html', 'nav.ads')}${a('games.html', 'nav.games')}</div>
-      <div><h4 data-i18n="foot.apps">${t('foot.apps', 'en')}</h4>${a('games.html#castle-conquest', 'foot.cc')}${a('privacy/castle-conquest.html', 'foot.ccPrivacy')}</div>
+      <div><h4 data-i18n="foot.apps">${t('foot.apps', 'en')}</h4><div data-list="footApps"></div></div>
       <div><h4 data-i18n="foot.contact">${t('foot.contact', 'en')}</h4><a href="mailto:info@core8tech.com">info@core8tech.com</a><span style="display:block;padding:4px 0" data-i18n="foot.city">${t('foot.city', 'en')}</span></div>
+      <div data-list="socialCol" data-hide-empty hidden></div>
     </div>
     <p class="copy">© 2026 Core8tech · <span data-i18n="foot.rights">${t('foot.rights', 'en')}</span></p>
   </div>`;
@@ -98,12 +100,40 @@ function hoverSounds() {
   document.addEventListener('click', e => { if (e.target.closest('.btn, .door')) sound.play('click'); });
 }
 
-export function boot() {
+// Panelde yapılan değişiklikleri uygula (yazılar, listeler, e-posta)
+let content = merge(null), revealed = false;
+function apply(data) {
+  content = merge(data);
+  setOverrides(content.texts);
+  renderLists(content);
+  applyLang();
+  if (revealed) {
+    // Açılış animasyonundan sonra yeniden çizilen kartlar doğrudan görünsün
+    document.querySelectorAll('[data-list] > *, [data-list] .rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  }
+  dispatchEvent(new CustomEvent('c8-content', { detail: content }));
+}
+export const getContent = () => content;
+
+export async function boot() {
   window.__c8 = 1;
   document.documentElement.classList.remove('no-js');
   header();
   footer();
   applyLang();
+  if (isPreview) {
+    const b = document.createElement('div');
+    b.className = 'preview-bar';
+    b.textContent = 'Önizleme: bu değişiklikler henüz kaydedilmedi.';
+    document.body.append(b);
+  }
+  const cached = readCache();
+  apply(cached);
+  const fresh = fetchContent().then(d => d && JSON.stringify(d) !== JSON.stringify(cached) && apply(d)).catch(() => {});
+  // İlk ziyarette en fazla 1,2 sn yeni içeriği bekle, sonra açılış animasyonuna geç
+  if (!cached) await Promise.race([fresh, new Promise(r => setTimeout(r, 1200))]);
   reveals();
+  revealed = true;
   hoverSounds();
+  addEventListener('c8-lang', () => apply({ texts: content.texts, lists: content.lists, settings: content.settings }));
 }

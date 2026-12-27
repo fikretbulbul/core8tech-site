@@ -14,6 +14,8 @@ export default defineConfig({
         games: resolve(import.meta.dirname, 'games.html'),
         advertising: resolve(import.meta.dirname, 'advertising.html'),
         privacy: resolve(import.meta.dirname, 'privacy/castle-conquest.html'),
+        privacyView: resolve(import.meta.dirname, 'privacy/view.html'),
+        admin: resolve(import.meta.dirname, 'admin.html'),
       },
     },
   },

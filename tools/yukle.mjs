@@ -38,6 +38,7 @@ const config = {
   trailingSlashBehavior: fj.trailingSlash === false ? 'REMOVE' : fj.trailingSlash === true ? 'ADD' : 'TRAILING_SLASH_BEHAVIOR_UNSPECIFIED',
   redirects: (fj.redirects || []).map(r => ({ glob: r.source, location: r.destination, statusCode: r.type || 301 })),
   headers: (fj.headers || []).map(h => ({ glob: h.source, headers: Object.fromEntries(h.headers.map(x => [x.key, x.value])) })),
+  rewrites: (fj.rewrites || []).map(r => ({ glob: r.source, path: r.destination })),
 };
 
 const H = 'https://firebasehosting.googleapis.com/v1beta1';
@@ -60,3 +61,18 @@ console.log('dosya:', Object.keys(harita).length, 'yüklenen:', (doldur.uploadRe
 await api('PATCH', `${H}/${surum.name}?update_mask=status`, { status: 'FINALIZED' });
 const yayin = await api('POST', `${H}/sites/${SITE}/releases?versionName=${encodeURIComponent(surum.name)}`, {});
 console.log('yayında:', yayin.name, `https://${SITE}.web.app`);
+
+// Firestore güvenlik kuralları (firestore.rules)
+const R = 'https://firebaserules.googleapis.com/v1';
+const PROJE = 'core8tech';
+const kural = await api('POST', `${R}/projects/${PROJE}/rulesets`, {
+  source: { files: [{ name: 'firestore.rules', content: readFileSync('firestore.rules', 'utf8') }] },
+});
+const ad = `projects/${PROJE}/releases/cloud.firestore`;
+try {
+  await api('PATCH', `${R}/${ad}`, { release: { name: ad, rulesetName: kural.name } });
+} catch (h) {
+  if (!String(h.message).includes(' 404 ')) throw h;
+  await api('POST', `${R}/projects/${PROJE}/releases`, { name: ad, rulesetName: kural.name });
+}
+console.log('kurallar yayında:', kural.name);

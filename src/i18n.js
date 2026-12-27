@@ -15,6 +15,11 @@ const common = {
     'foot.contact': 'Contact',
     'foot.city': 'Turku, Finland',
     'foot.rights': 'All rights reserved.',
+    'cc.play': 'Get it on Google Play',
+    'cc.more': 'All games',
+    'cc.privacy': 'Privacy policy',
+    'eu2.partners': 'Project partners',
+    'foot.follow': 'Follow us',
   },
 };
 
@@ -31,9 +36,9 @@ const fi = {
   'foot.contact': 'Yhteystiedot',
   'foot.city': 'Turku, Suomi',
   'foot.rights': 'Kaikki oikeudet pidätetään.',
+  'foot.follow': 'Seuraa meitä',
 
   'cta.mail': 'Lähetä sähköpostia',
-  'common.soon': 'Tulossa pian',
   'contact.h': 'Rakennetaan jotain yhdessä',
   'contact.p': 'Kerro meille projektistasi, kampanjastasi tai peli-ideastasi. Vastaamme sähköpostitse.',
 
@@ -56,17 +61,11 @@ const fi = {
   'door.games.go': 'Peleihin ja sovelluksiin',
   'door.ads.p': 'Näkyvyyttä EU-hankkeille: sosiaalinen media, lyhytvideot ja kampanjat, jotka tavoittavat oikeat ihmiset.',
   'door.ads.go': 'Mainontaan',
-  'cc.tag': 'Nyt Google Playssa',
-  'cc.p': 'Piiritysstrategiapeli, jossa terävä mieli voittaa sodat. Marssi 60 legendaarisen kaupungin halki, ota piirityskoneet käyttöön, ratkaise suuren linnan arvoitus ja haasta ystäväsi verkossa.',
   'cc.play': 'Lataa Google Playsta',
   'cc.more': 'Kaikki pelit',
   'eu.tag': 'EU-hankkeen kumppani',
   'eu.p': 'Core8tech on kumppanina AIAGENT4CYBER-hankkeessa, joka tutkii tekoälyagentteja kyberturvallisuudessa vuosina 2026–2029.',
   'eu.more': 'Lue hankkeesta',
-  's.worlds': 'maailmaa',
-  's.address': 'osoite',
-  's.lang': 'kieltä',
-  's.eu': 'EU-tutkimushanke',
 
   // Teknologia
   'tech.title': 'Teknologia – Core8tech',
@@ -78,38 +77,10 @@ const fi = {
   'tech.see': 'Palvelumme',
   'tech.svc.h': 'Mitä teemme',
   'tech.svc.p': 'Viisi palvelua, yksi tiimi – jotta tekoäly, data, ohjelmistot ja pilvi toimivat yhdessä.',
-  'svc.ai.h': 'Tekoäly ja koneoppiminen',
-  'svc.ai.p': 'Räätälöidyt mallit, jotka oppivat datastasi ja automatisoivat sen ympärillä olevaa työtä.',
-  'svc.ai.l1': 'Räätälöidyt tekoälymallit',
-  'svc.ai.l2': 'Ennakoiva analytiikka',
-  'svc.ai.l3': 'Luonnollisen kielen käsittely',
-  'svc.ai.l4': 'Konenäkö',
-  'svc.ai.l5': 'Prosessiautomaatio',
-  'svc.data.h': 'Data-analytiikka',
-  'svc.data.p': 'Muuta raakadata selkeiksi vastauksiksi raporttien, koontinäyttöjen ja tilastollisten mallien avulla.',
-  'svc.soft.h': 'Ohjelmistokehitys',
-  'svc.soft.p': 'Verkko- ja mobiilisovellukset, jotka rakennetaan tiimisi todellisen työn ympärille.',
-  'svc.cloud.h': 'Pilvipalvelut',
-  'svc.cloud.p': 'Turvalliset ja skaalautuvat pilviratkaisut ja -siirrot, jotka kasvavat kanssasi.',
-  'svc.it.h': 'IT-tuki ja konsultointi',
-  'svc.it.p': 'Käytännön neuvoja ja apua verkkoihin, infrastruktuuriin ja arjen IT:hen.',
   'why.h': 'Miksi Core8tech',
   'why.p': 'Tuomme tutkimuksen syvyyden ja käytännön toteutuksen samaan pöytään.',
-  'why.1.h': 'Monialainen tiimi',
-  'why.1.p': 'Insinöörit, data-asiantuntijat ja alan osaajat työskentelevät rinnakkain.',
-  'why.2.h': 'Terveysdata',
-  'why.2.p': 'Kokemusta potilastiedoista, lääketieteellisestä kuvantamisesta ja puettavien laitteiden datasta.',
-  'why.3.h': 'Edistynyt tekoäly',
-  'why.3.p': 'Koneoppiminen, syväoppiminen, generatiivinen tekoäly, suuret kielimallit ja konenäkö.',
-  'why.4.h': 'Etiikka ja tietoturva',
-  'why.4.p': 'Tietosuoja, tietoturva ja vastuullinen tekoäly kuuluvat jokaiseen projektiin.',
-  'why.5.h': 'Tutkimuksesta käyttöön',
-  'why.5.p': 'Viemme uudet tutkimustulokset työkaluiksi, joita ihmiset voivat käyttää joka päivä.',
-  'why.6.h': 'Vahvat kumppanuudet',
-  'why.6.p': 'Teemme yhteistyötä tutkimuskeskusten ja yritysten kanssa eri puolilla Eurooppaa, myös EU-hankkeissa.',
   'eu2.p': 'AIAGENT4CYBER on eurooppalainen tutkimushanke, joka tutkii tekoälyagentteja kyberturvallisuudessa vuosina 2026–2029. Core8tech on yksi hankkeen kumppaneista.',
   'eu2.partners': 'Hankkeen kumppanit',
-  'eu2.coord': 'koordinaattori',
   'tech.cta.h': 'Onko sinulla data- tai tekoälyhaaste?',
   'tech.cta.p': 'Kerro, mitä haluat ratkaista. Ehdotamme käytännöllisen ensimmäisen askeleen.',
 
@@ -122,23 +93,10 @@ const fi = {
   'games.cc': 'Castle Conquest',
   'games.next': 'Mitä seuraavaksi',
   'games.tap': 'Napauta linnaa',
-  'cc.f1': '440 taistelua 60 legendaarisessa kaupungissa',
-  'cc.f2': 'Piirityskoneet: heittokone, kreikkalainen tuli, kiehuva öljy',
-  'cc.f3': 'Matematiikka-arvoitukset, jotka vaikeutuvat kanssasi',
-  'cc.f4': 'Kaksintaistelut verkossa ja maailmanranking',
   'cc.privacy': 'Tietosuojaseloste',
   'soon.h': 'Tulossa pian',
   'soon.p': 'Kurkistus siihen, mitä rakennamme seuraavaksi.',
-  'soon.cc3d.p': 'Piiritys siirtyy 3D:hen, suunnitteilla PC:lle Steamiin.',
-  'soon.paws.p': 'Kodikas huoneen siivouspeli kissojen ja koirien seurassa.',
-  'soon.trek.p': 'Tutkimukseen perustuvia aivopelejä 2–13-vuotiaille lapsille.',
   'how.h': 'Näin teemme pelejä',
-  'how.1.h': 'Prototyyppi ja testaus',
-  'how.1.p': 'Testaamme ideat varhain oikeilla pelaajilla, lapsista aikuisiin.',
-  'how.2.h': 'Viimeistely',
-  'how.2.p': 'Ääni, liike ja pelituntuma saavat yhtä paljon huomiota kuin säännöt.',
-  'how.3.h': 'Julkaisu ja kuuntelu',
-  'how.3.p': 'Kehitämme peliä julkaisun jälkeenkin pelaajien palautteen pohjalta.',
   'games.cta.h': 'Onko sinulla peli- tai sovellusidea?',
   'games.cta.p': 'Kuulemme siitä mielellämme – oppimissovelluksista kokonaisiin peleihin.',
 
@@ -152,21 +110,7 @@ const fi = {
   'ads.see': 'Mitä tarjoamme',
   'ads.svc.h': 'Mitä tarjoamme',
   'ads.svc.p': 'Kaikki, mitä hanke tarvitsee tullakseen huomatuksi, ensimmäisestä julkaisusta loppuraporttiin.',
-  'ad.1.h': 'EU-hankkeiden näkyvyys',
-  'ad.1.p': 'Viestintä- ja levitystukea: hankkeen ilme, verkkosisällöt, uutiskirjeet ja tapahtumaviestintä.',
-  'ad.2.h': 'Sosiaalinen media',
-  'ad.2.p': 'Kanavien perustaminen, sisältökalenterit ja säännölliset julkaisut alustoilla, joita yleisösi käyttää.',
-  'ad.3.h': 'Lyhytvideot',
-  'ad.3.p': 'Selkeitä ja kiinnostavia videoita, jotka kertovat tuloksistasi alle minuutissa.',
-  'ad.4.h': 'Kampanjat ja raportointi',
-  'ad.4.p': 'Kohdennettuja kampanjoita sekä selkeät tavoittavuus- ja sitoutumisraportit hankkeesi katselmointeihin.',
   'steps.h': 'Näin se toimii',
-  'step.1.h': 'Kuuntelemme',
-  'step.1.p': 'Selvitämme tavoitteesi, kohderyhmäsi ja levityssuunnitelmasi.',
-  'step.2.h': 'Luomme',
-  'step.2.p': 'Visuaalit, videot ja julkaisut yhtenäisellä hankeilmeellä.',
-  'step.3.h': 'Kasvatamme ja raportoimme',
-  'step.3.p': 'Julkaisemme, aktivoimme yhteisöä ja raportoimme tulokset.',
   'ads.inside.h': 'Tunnemme EU-hankkeet sisältä päin',
   'ads.inside.p': 'AIAGENT4CYBER-hankkeen kumppanina tunnemme EU-hankkeiden vaatimukset omasta kokemuksesta.',
   'ads.cta.h': 'Valmiina kertomaan tuloksistanne?',
@@ -187,7 +131,17 @@ try {
 } catch (e) { /* depolama yok */ }
 
 export const getLang = () => lang;
-export function t(key, l = lang) { return dict[l]?.[key] ?? dict.en[key] ?? key; }
+let ov = {};
+// Yönetim panelinde değiştirilen yazılar ({ anahtar: { en, fi } })
+export function setOverrides(o) { ov = o || {}; }
+export function t(key, l = lang) {
+  const o = ov[key];
+  return (o && o[l]) || dict[l]?.[key] || (o && o.en) || dict.en[key] || key;
+}
+// Yönetim paneli varsayılanları görmek için kullanır
+export const DICT = dict;
+export const TEMPLATE_KEYS = ['cc.play', 'cc.more', 'cc.privacy', 'eu2.partners', 'foot.follow'];
+export const COMMON_KEYS = Object.keys(common.en);
 
 let harvested = false;
 function harvest() {

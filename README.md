@@ -25,3 +25,17 @@ Eski Ofisimo adresi `/page/castle-conquest-privacy-policy`, `firebase.json` içi
 Yükleme anahtarsızdır: `tools/yukle.mjs`, Workload Identity Federation ile alınan kısa ömürlü jetonla çalışır
 (Google Cloud projesi `core8tech`, havuz `github`, hesap `github-yukleme@core8tech.iam.gserviceaccount.com`,
 yalnızca `fikretbulbul/core8tech-site` deposu kullanabilir; hesabın tek yetkisi Firebase Hosting Admin).
+
+## Yönetim paneli
+
+`core8tech.com/admin` (şimdilik `core8tech.web.app/admin`): Google hesabıyla girilir. Ana yönetici `fikretblbl@gmail.com`;
+diğer yöneticiler panelin "Yöneticiler" bölümünden eklenir (Firestore `config/admins`).
+
+- Bütün yazılar (EN + FI), listeler (hizmet kartları, oyunlar, ortaklar, rakamlar, sosyal medya), görseller,
+  e-posta adresi ve gizlilik sayfaları panelden değişir. Kaydedilince site hemen güncellenir, yeniden yayın gerekmez.
+- Veriler Firestore'da (europe-north1): `content/texts`, `content/lists`, `images/*`, `privacy/*`, `history/*`.
+  Varsayılanlar kodda: `src/content/defaults.js` ve sayfaların HTML'i. Panelde değiştirilmeyen her şey varsayılandan gelir.
+- Güvenlik: `firestore.rules` (herkes okur, yalnızca yöneticiler yazar). Kurallar her yayında `tools/yukle.mjs` ile yüklenir.
+- "Önizle" düğmesi kaydetmeden önce değişiklikleri `?onizleme=1` ile gösterir. "Geçmiş" her kaydetmeden önceki hâli saklar.
+- Yerel deneme: `npx vite build && npx vite preview`, sonra `http://localhost:4173/admin.html?demo=1` (giriş yapmadan arayüz, kaydetme çalışmaz).
+- Tasarım, 3D sahneler ve yeni sayfa türleri hâlâ koddan değişir.

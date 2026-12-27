@@ -1,0 +1,35 @@
+# Her main güncellemesinde siteyi derleyip Firebase Hosting'e yükler.
+# Gerekli gizli bilgi: FIREBASE_SERVICE_ACCOUNT (Firebase'den indirilen hizmet hesabı anahtarının tamamı).
+name: Siteyi Firebase'e yükle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Anahtar var mı?
+        id: key
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::FIREBASE_SERVICE_ACCOUNT gizli bilgisi henüz eklenmedi, yükleme atlandı."; fi
+      - if: steps.key.outputs.ok == '1'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: core8tech
+          channelId: live

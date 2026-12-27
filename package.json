@@ -1,0 +1,25 @@
+{
+  "name": "core8tech-site",
+  "version": "1.0.0",
+  "description": "Core8tech website (Technology, Games & Apps, Advertising)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "Core8tech",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/sora": "^6.0.0",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "jsfxr": "^1.4.1",
+    "vite": "^8.4.6"
+  },
+  "type": "module",
+  "private": true
+}

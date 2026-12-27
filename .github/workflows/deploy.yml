@@ -1,5 +1,6 @@
-# Her main güncellemesinde siteyi derleyip Firebase Hosting'e yükler.
-# Gerekli gizli bilgi: FIREBASE_SERVICE_ACCOUNT (Firebase'den indirilen hizmet hesabı anahtarının tamamı).
+# Her main güncellemesinde siteyi derleyip Firebase Hosting'e (core8tech.web.app) yükler.
+# Anahtar dosyası yok: GitHub, Workload Identity Federation ile Google'dan kısa ömürlü bir jeton alır.
+# Bu jetonu yalnızca fikretbulbul/core8tech-site deposu alabilir (Google Cloud'daki koşul).
 name: Siteyi Firebase'e yükle
 on:
   push:
@@ -8,6 +9,9 @@ on:
 concurrency:
   group: deploy
   cancel-in-progress: true
+permissions:
+  contents: read
+  id-token: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -20,16 +24,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vite build
-      - name: Anahtar var mı?
-        id: key
-        env:
-          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          if [ -n "$KEY" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::FIREBASE_SERVICE_ACCOUNT gizli bilgisi henüz eklenmedi, yükleme atlandı."; fi
-      - if: steps.key.outputs.ok == '1'
-        uses: FirebaseExtended/action-hosting-deploy@v0
+      - id: auth
+        uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: core8tech
-          channelId: live
+          workload_identity_provider: projects/691286424400/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-yukleme@core8tech.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase
+          create_credentials_file: false
+      - run: node tools/yukle.mjs
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}

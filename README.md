@@ -18,6 +18,10 @@ npx vite build    # dist/ klasörüne derler
 ## Yayın
 
 `main` dalına her gönderimde `.github/workflows/deploy.yml` siteyi derleyip Firebase Hosting'e (proje `core8tech`) yükler.
-Bunun için depoda `FIREBASE_SERVICE_ACCOUNT` adlı gizli bilgi olmalı.
+Gizli bilgi (secret) gerekmez.
 
 Eski Ofisimo adresi `/page/castle-conquest-privacy-policy`, `firebase.json` içinde yeni gizlilik sayfasına yönlendirilir (Play Console bu adresi kullanıyor).
+
+Yükleme anahtarsızdır: `tools/yukle.mjs`, Workload Identity Federation ile alınan kısa ömürlü jetonla çalışır
+(Google Cloud projesi `core8tech`, havuz `github`, hesap `github-yukleme@core8tech.iam.gserviceaccount.com`,
+yalnızca `fikretbulbul/core8tech-site` deposu kullanabilir; hesabın tek yetkisi Firebase Hosting Admin).

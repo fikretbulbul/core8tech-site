@@ -101,7 +101,7 @@ export function startHub(canvas, labelsEl, picksEl) {
   const stars = dust(st.mobile ? 700 : 1500);
   scene.add(stars);
 
-  // Üç dünya: Technology, Games & Apps, Advertising
+  // Üç dünya (önem sırası: Technology, Advertising, Games & Apps)
   const worlds = [
     { obj: techWorld(), href: 'technology.html', k: 'tech', phase: 0 },
     { obj: gamesWorld(), href: 'games.html', k: 'games', phase: (Math.PI * 2) / 3 },

@@ -1,6 +1,6 @@
 # Core8tech web sitesi
 
-Tek adreste üç bölüm: **Technology**, **Games & Apps**, **Advertising**. İngilizce ve Fince.
+Tek adreste üç bölüm, önem sırasıyla: **Technology**, **Advertising**, **Games & Apps**. İngilizce ve Fince.
 
 - `index.html`, `technology.html`, `games.html`, `advertising.html`, `privacy/castle-conquest.html`
 - `src/three/` – 3D sahneler (three.js): `hub.js` giriş, `sections.js` teknoloji ve reklam, `games3d.js` oyunlar

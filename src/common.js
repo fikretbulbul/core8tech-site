@@ -27,8 +27,8 @@ function header() {
     <a class="brand" href="${root}index.html" aria-label="Core8tech"><img src="${root}img/logo.svg" alt=""><b>core<i>8</i>tech</b></a>
     <nav class="nav" id="nav">
       ${link('technology.html', 'nav.tech', 'tech')}
-      ${link('games.html', 'nav.games', 'games')}
       ${link('advertising.html', 'nav.ads', 'ads')}
+      ${link('games.html', 'nav.games', 'games')}
       <a href="${root}index.html#contact" data-i18n="nav.contact">${t('nav.contact', 'en')}</a>
     </nav>
     <div class="tools">
@@ -60,7 +60,7 @@ function footer() {
         <a class="brand" href="${root}index.html"><img src="${root}img/logo.svg" alt=""><b>core<i>8</i>tech</b></a>
         <p style="margin-top:16px;max-width:320px" data-i18n="foot.about">${t('foot.about', 'en')}</p>
       </div>
-      <div><h4 data-i18n="foot.worlds">${t('foot.worlds', 'en')}</h4>${a('technology.html', 'nav.tech')}${a('games.html', 'nav.games')}${a('advertising.html', 'nav.ads')}</div>
+      <div><h4 data-i18n="foot.worlds">${t('foot.worlds', 'en')}</h4>${a('technology.html', 'nav.tech')}${a('advertising.html', 'nav.ads')}${a('games.html', 'nav.games')}</div>
       <div><h4 data-i18n="foot.apps">${t('foot.apps', 'en')}</h4>${a('games.html#castle-conquest', 'foot.cc')}${a('privacy/castle-conquest.html', 'foot.ccPrivacy')}</div>
       <div><h4 data-i18n="foot.contact">${t('foot.contact', 'en')}</h4><a href="mailto:info@core8tech.com">info@core8tech.com</a><span style="display:block;padding:4px 0" data-i18n="foot.city">${t('foot.city', 'en')}</span></div>
     </div>

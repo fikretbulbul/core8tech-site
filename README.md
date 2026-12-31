@@ -15,6 +15,14 @@ npx vite          # geliştirme
 npx vite build    # dist/ klasörüne derler
 ```
 
+## Arama motorları (SEO)
+
+- Her dilin kendi adresi var (`src/routes.js`): `/technology` ve `/fi/teknologia` gibi. EN/FI düğmesi öbür adrese gider.
+- Derlemenin sonunda `tools/seo.mjs` çalışır: Fince sayfaları üretir, metinleri ve listeleri HTML'e yazar,
+  canonical/hreflang/paylaşım etiketlerini, `sitemap.xml` ve `robots.txt` dosyalarını ekler.
+- HTML'e koddaki varsayılan metinler yazılır; paneldeki değişiklikler sayfa açılınca JavaScript ile uygulanır.
+- HTML'e yeni bir `data-i18n` metni eklenirse Fincesi `src/i18n.js` içinde olmalı; yoksa derleme durur.
+
 ## Yayın
 
 `main` dalına her gönderimde `.github/workflows/deploy.yml` siteyi derleyip Firebase Hosting'e (proje `core8tech`) yükler.

@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { seo } from './tools/seo.mjs';
 
 // Çok sayfalı site: her bölüm kendi HTML dosyası, ortak kod src/ altında.
 export default defineConfig({
   base: './',
+  plugins: [{ name: 'core8tech-seo', apply: 'build', closeBundle: () => seo('dist') }],
   build: {
     outDir: 'dist',
     chunkSizeWarningLimit: 900,

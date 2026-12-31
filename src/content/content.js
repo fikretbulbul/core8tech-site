@@ -4,6 +4,7 @@ import { getDb } from '../firebase.js';
 import { LISTS, SETTINGS, PRIVACY } from './defaults.js';
 import { ICONS, ARTS } from './icons.js';
 import { t, getLang } from '../i18n.js';
+import { pageHref } from '../routes.js';
 
 const CACHE = 'c8-content-v1';
 const DRAFT = 'c8-draft';
@@ -76,7 +77,7 @@ const plainCards = items => items.map(it => `<article class="card"><h3>${tx(it.t
 function feature(g, mode) {
   const ticks = (g.ticks || []).filter(x => tx(x));
   const second = mode === 'home'
-    ? `<a class="btn ghost" href="${root()}games.html">${esc(t('cc.more'))}</a>`
+    ? `<a class="btn ghost" href="${pageHref('games', getLang())}">${esc(t('cc.more'))}</a>`
     : (g.privacyUrl ? `<a class="btn ghost" href="${esc(href(g.privacyUrl))}">${esc(t('cc.privacy'))}</a>` : '');
   return `<div class="feature" id="${esc(g.id || '')}">
     <div class="media">${g.banner ? `<img ${imgAttr(g.banner)} alt="${esc(g.name)}" loading="lazy" width="1200" height="630">` : ''}</div>
@@ -109,7 +110,7 @@ export const RENDER = {
     const n = String(s.number ?? '').trim();
     return `<div><b class="grad"${/^\d+$/.test(n) ? ` data-count="${n}"` : ''}>${esc(n)}</b><span>${tx(s.label)}</span></div>`;
   }).join(''),
-  footApps: (c) => c.lists.gamesFeatured.map(g => `<a href="${root()}games.html#${esc(g.id || '')}">${esc(g.name)}</a>${g.privacyUrl ? `<a href="${esc(href(g.privacyUrl))}">${esc(g.name)} – ${esc(t('cc.privacy'))}</a>` : ''}`).join(''),
+  footApps: (c) => c.lists.gamesFeatured.map(g => `<a href="${pageHref('games', getLang())}#${esc(g.id || '')}">${esc(g.name)}</a>${g.privacyUrl ? `<a href="${esc(href(g.privacyUrl))}">${esc(g.name)} – ${esc(t('cc.privacy'))}</a>` : ''}`).join(''),
   socialCol: (c) => { const links = RENDER.socialLinks(c); return links ? `<h4>${esc(t('foot.follow'))}</h4>${links}` : ''; },
   socialLinks: (c) => c.lists.socialLinks.filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || s.url)}</a>`).join(''),
 };

@@ -1,3 +1,5 @@
+import { pageHref } from '../routes.js';
+import { getLang } from '../i18n.js';
 import * as THREE from 'three';
 import { createStage, dust, pulseMaterial, COLORS } from './base.js';
 import { sound } from '../sound.js';
@@ -103,9 +105,9 @@ export function startHub(canvas, labelsEl, picksEl) {
 
   // Üç dünya (önem sırası: Technology, Advertising, Games & Apps)
   const worlds = [
-    { obj: techWorld(), href: 'technology.html', k: 'tech', phase: 0 },
-    { obj: gamesWorld(), href: 'games.html', k: 'games', phase: (Math.PI * 2) / 3 },
-    { obj: adsWorld(), href: 'advertising.html', k: 'ads', phase: (Math.PI * 4) / 3 },
+    { obj: techWorld(), href: pageHref('tech', getLang()), k: 'tech', phase: 0 },
+    { obj: gamesWorld(), href: pageHref('games', getLang()), k: 'games', phase: (Math.PI * 2) / 3 },
+    { obj: adsWorld(), href: pageHref('ads', getLang()), k: 'ads', phase: (Math.PI * 4) / 3 },
   ];
   const orbit = new THREE.Group();
   orbit.rotation.x = 0.32;

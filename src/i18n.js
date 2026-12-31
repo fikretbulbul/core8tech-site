@@ -43,7 +43,7 @@ const fi = {
   'contact.p': 'Kerro meille projektistasi, kampanjastasi tai peli-ideastasi. Vastaamme sähköpostitse.',
 
   // Etusivu
-  'home.title': 'Core8tech – Teknologia, mainonta, pelit ja sovellukset',
+  'home.title': 'Core8tech – Tekoäly, EU-hankeviestintä ja pelit | Turku',
   'home.desc': 'Core8tech on turkulainen yritys: tekoäly- ja datapalvelut, EU-hankkeiden mainonta sekä pelit ja sovellukset.',
   'home.eyebrow': 'Core8tech · Turku, Suomi',
   'home.h1': 'Yksi yritys.<br><span class="grad">Kolme maailmaa.</span>',
@@ -68,8 +68,8 @@ const fi = {
   'eu.more': 'Lue hankkeesta',
 
   // Teknologia
-  'tech.title': 'Teknologia – Core8tech',
-  'tech.desc': 'Tekoäly ja koneoppiminen, data-analytiikka, ohjelmistokehitys, pilvipalvelut sekä IT-tuki ja konsultointi.',
+  'tech.title': 'Tekoäly-, data- ja IT-palvelut Turussa | Core8tech',
+  'tech.desc': 'Core8tech Turussa: tekoäly ja koneoppiminen, data-analytiikka, ohjelmistokehitys, pilvipalvelut sekä IT-tuki ja konsultointi yrityksille.',
   'tech.tag': 'Teknologia',
   'tech.h1': 'Älykästä teknologiaa, <span class="grad">vastuullisesti rakennettuna</span>',
   'tech.sub': 'Tekoälymalleista pilvialustoihin: muutamme datan toimiviksi työkaluiksi – etiikka, yksityisyys ja tietoturva mukana ensimmäisestä päivästä.',
@@ -81,11 +81,12 @@ const fi = {
   'why.p': 'Tuomme tutkimuksen syvyyden ja käytännön toteutuksen samaan pöytään.',
   'eu2.p': 'AIAGENT4CYBER on eurooppalainen tutkimushanke, joka tutkii tekoälyagentteja kyberturvallisuudessa vuosina 2026–2029. Core8tech on yksi hankkeen kumppaneista.',
   'eu2.partners': 'Hankkeen kumppanit',
+  'tech.adsLink': 'Viestintäpalvelut EU-hankkeille',
   'tech.cta.h': 'Onko sinulla data- tai tekoälyhaaste?',
   'tech.cta.p': 'Kerro, mitä haluat ratkaista. Ehdotamme käytännöllisen ensimmäisen askeleen.',
 
   // Pelit
-  'games.title': 'Pelit ja sovellukset – Core8tech',
+  'games.title': 'Castle Conquest ja mobiilipelit Suomesta | Core8tech',
   'games.desc': 'Core8techin pelit ja sovellukset: Castle Conquest Google Playssa ja tulossa olevat pelit ja oppimissovellukset.',
   'games.tag': 'Pelit ja sovellukset',
   'games.h1': 'Pelejä ja sovelluksia, <span class="grad">joihin haluaa palata</span>',
@@ -101,11 +102,11 @@ const fi = {
   'games.cta.p': 'Kuulemme siitä mielellämme – oppimissovelluksista kokonaisiin peleihin.',
 
   // Mainonta
-  'ads.title': 'Mainonta – Core8tech',
-  'ads.desc': 'EU-hankkeiden näkyvyys: sosiaalinen media, lyhytvideot, kampanjat ja raportointi.',
+  'ads.title': 'EU-hankkeiden viestintä ja tulosten levitys | Core8tech',
+  'ads.desc': 'EU-hankkeiden viestintä ja tulosten levitys: sosiaalinen media, lyhytvideot, uutiskirjeet, tapahtumaviestintä ja raportointi. Turusta, englanniksi ja suomeksi.',
   'ads.tag': 'Mainonta',
-  'ads.h1': 'Tuodaan EU-hankkeesi <span class="grad">näkyviin ja kuuluviin</span>',
-  'ads.sub': 'Edistämme EU-rahoitteisia hankkeita sosiaalisen median, lyhytvideoiden ja kampanjoiden avulla. Ne tavoittavat oikeat kohderyhmät ja tukevat viestintä- ja levitystavoitteitasi.',
+  'ads.h1': 'Viestintää ja tulosten levitystä <span class="grad">EU-hankkeille</span>',
+  'ads.sub': 'Core8tech hoitaa EU-rahoitteisten hankkeiden viestinnän ja tulosten levityksen: sosiaalisen median, lyhytvideot, uutiskirjeet, tapahtumaviestinnän ja raportoinnin. Olemme kumppanina AIAGENT4CYBER-hankkeessa, joten tunnemme hanketyön sisältä päin. Lähetä meille viestintätehtäväsi ja aikataulusi, niin ehdotamme suunnitelmaa työpaketillesi. Toimimme Turussa ja työskentelemme englanniksi ja suomeksi.',
   'ads.plan': 'Suunnitellaan kampanja',
   'ads.see': 'Mitä tarjoamme',
   'ads.svc.h': 'Mitä tarjoamme',
@@ -115,6 +116,27 @@ const fi = {
   'ads.inside.p': 'AIAGENT4CYBER-hankkeen kumppanina tunnemme EU-hankkeiden vaatimukset omasta kokemuksesta.',
   'ads.cta.h': 'Valmiina kertomaan tuloksistanne?',
   'ads.cta.p': 'Kerro hankkeestasi ja sen kohderyhmistä. Laadimme viestintäsuunnitelman yhdessä.',
+
+  'ads.rules.h': 'EU-tunnus ja rahoituslauseke',
+  'ads.rules.p': 'EU-rahoitteisten hankkeiden on näytettävä EU-tunnus ja rahoituslauseke selvästi viestintämateriaaleissaan. Lisäämme molemmat mallipohjiisi, joten ne ovat mukana jokaisessa julkaisussa, videossa ja uutiskirjeessä. Tarkka sanamuoto tulee avustussopimuksestasi.',
+  'ads.rules.link': 'Lue Euroopan komission ohjeet (englanniksi)',
+  'ads.price.h': 'Mistä hinta muodostuu',
+  'ads.price.p': 'Jokainen hanke on erilainen, joten teemme jokaiselle oman tarjouksen. Hintaan vaikuttaa neljä asiaa.',
+  'ads.price.1h': 'Kanavat ja julkaisut',
+  'ads.price.1p': 'Kuinka monta kanavaa hoidamme ja kuinka usein julkaisemme.',
+  'ads.price.2h': 'Videot',
+  'ads.price.2p': 'Kuinka monta videota tarvitset ja kuinka pitkiä ne ovat.',
+  'ads.price.3h': 'Kielet',
+  'ads.price.3p': 'Tarvitsetko englannin, suomen vai molemmat.',
+  'ads.price.4h': 'Kesto ja raportit',
+  'ads.price.4p': 'Kuinka kauan työ kestää ja kuinka usein tarvitset raportin.',
+  'ads.faq.h': 'Usein kysyttyä',
+  'ads.faq.1q': 'Mitä eroa on viestinnällä ja tulosten levityksellä?',
+  'ads.faq.1a': 'Viestintä kertoo hankkeesta ja sen merkityksestä laajalle yleisölle. Tulosten levitys vie tulokset niille, jotka voivat hyödyntää niitä, kuten tutkijoille, yrityksille ja viranomaisille.',
+  'ads.faq.2q': 'Mitä tarvitsette tarjousta varten?',
+  'ads.faq.2a': 'Viestintätehtäväsi, hankkeen aikataulun ja tärkeimmät kohderyhmät. Jos sinulla on jo levityssuunnitelma, lähetä sekin.',
+  'ads.faq.3q': 'Millä kielillä työskentelette?',
+  'ads.faq.3a': 'Englanniksi ja suomeksi.',
 
   // Gizlilik
   'privacy.title': 'Castle Conquest – tietosuojaseloste',
@@ -127,7 +149,9 @@ let lang = 'en';
 try {
   const q = new URLSearchParams(location.search).get('lang');
   const saved = localStorage.getItem(KEY);
-  lang = q === 'fi' || q === 'en' ? q : saved || ((navigator.language || '').toLowerCase().startsWith('fi') ? 'fi' : 'en');
+  // Kendi Fince adresi olan sayfalarda dili adres belirler; diğerlerinde (gizlilik) ziyaretçinin seçimi
+  lang = document.body?.dataset.page ? (document.documentElement.lang === 'fi' ? 'fi' : 'en')
+    : q === 'fi' || q === 'en' ? q : saved || ((navigator.language || '').toLowerCase().startsWith('fi') ? 'fi' : 'en');
 } catch (e) { /* depolama yok */ }
 
 export const getLang = () => lang;
@@ -143,10 +167,10 @@ export const DICT = dict;
 export const TEMPLATE_KEYS = ['cc.play', 'cc.more', 'cc.privacy', 'eu2.partners', 'foot.follow'];
 export const COMMON_KEYS = Object.keys(common.en);
 
-let harvested = false;
+let harvested = null;
 function harvest() {
-  if (harvested) return;
-  harvested = true;
+  if (harvested === document) return;
+  harvested = document;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.dataset.i18n;
     if (!(k in dict.en)) dict.en[k] = el.tagName === 'TITLE' ? el.textContent : el.innerHTML;
